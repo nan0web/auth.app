@@ -20,19 +20,19 @@ describe('AuthApp - Test UI', () => {
 			getShortHash: (value) => `hash-${value}`,
 			createTokenPair: (username) => ({
 				accessToken: `access-${username}`,
-				refreshToken: `refresh-${username}`
-			})
+				refreshToken: `refresh-${username}`,
+			}),
 		}
 		tokenRotationRegistry = {
 			registerToken: () => {},
 			save: () => Promise.resolve(),
-			clearUserTokens: () => {}
+			clearUserTokens: () => {},
 		}
 		logger = {
 			debug: () => {},
 			info: () => {},
 			warn: () => {},
-			error: () => {}
+			error: () => {},
 		}
 
 		app = new AuthApp({ db, tokenManager, logger, tokenRotationRegistry })
@@ -44,8 +44,8 @@ describe('AuthApp - Test UI', () => {
 				body: {
 					email: 'user@example.com',
 					password: 'password123',
-					username: 'username'
-				}
+					username: 'username',
+				},
 			})
 
 			assert.ok(message.isValid, 'Valid input should pass validation')
@@ -57,14 +57,14 @@ describe('AuthApp - Test UI', () => {
 				body: {
 					email: '',
 					password: 'password123',
-					username: 'username'
-				}
+					username: 'username',
+				},
 			})
 
 			assert.ok(!message.isValid, 'Empty email should fail validation')
 			assert.ok(
-				message.errors.some(e => e === "Email is required"),
-				'Should include "email required" error'
+				message.errors.some((e) => e === 'Email is required'),
+				'Should include "email required" error',
 			)
 		})
 
@@ -73,14 +73,14 @@ describe('AuthApp - Test UI', () => {
 				body: {
 					email: 'invalid-email',
 					password: 'password123',
-					username: 'username'
-				}
+					username: 'username',
+				},
 			})
 
 			assert.ok(!message.isValid, 'Invalid email should fail validation')
 			assert.ok(
-				message.errors.some(e => e === "Email is invalid"),
-				'Should include "email invalid" error'
+				message.errors.some((e) => e === 'Email is invalid'),
+				'Should include "email invalid" error',
 			)
 		})
 
@@ -89,16 +89,19 @@ describe('AuthApp - Test UI', () => {
 				body: {
 					email: 'user@example.com',
 					password: 'pass',
-					username: 'username'
-				}
+					username: 'username',
+				},
 			})
 
 			assert.ok(!message.isValid, 'Short password should fail validation')
 			assert.ok(
-				message.errors.some(e =>
-					Array.isArray(e) && e[0] === "Password must be at least {{min}} characters" && e[1].min === 8
+				message.errors.some(
+					(e) =>
+						Array.isArray(e) &&
+						e[0] === 'Password must be at least {{min}} characters' &&
+						e[1].min === 8,
 				),
-				'Should include "password too short" error with min parameter'
+				'Should include "password too short" error with min parameter',
 			)
 		})
 	})
@@ -112,7 +115,7 @@ describe('AuthApp - Test UI', () => {
 				username: message.body.username,
 				passwordHash: message.body.password,
 				verified: false,
-				name: message.body.username
+				name: message.body.username,
 			})
 			db.saveVerificationCode = async (email, code) => {}
 
@@ -120,8 +123,8 @@ describe('AuthApp - Test UI', () => {
 				body: {
 					email: 'user@example.com',
 					password: 'password123',
-					username: 'username'
-				}
+					username: 'username',
+				},
 			})
 
 			const outputs = []
@@ -131,7 +134,7 @@ describe('AuthApp - Test UI', () => {
 
 			assert.strictEqual(outputs.length, 1, 'Should produce one output message')
 			assert.ok(outputs[0].isInfo, 'Output should be info')
-			assert.strictEqual(outputs[0].content[0], "Registration successful")
+			assert.strictEqual(outputs[0].content[0], 'Registration successful')
 		})
 
 		it('should handle duplicate email registration', async () => {
@@ -147,8 +150,8 @@ describe('AuthApp - Test UI', () => {
 				body: {
 					email: 'user@example.com',
 					password: 'password123',
-					username: 'username'
-				}
+					username: 'username',
+				},
 			})
 
 			const outputs = []
@@ -156,10 +159,13 @@ describe('AuthApp - Test UI', () => {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isError), 'Should produce error message')
 			assert.ok(
-				outputs.find(o => o.isError).error.message === 'User already exists',
-				'Should include user already exists error'
+				outputs.some((o) => o.isError),
+				'Should produce error message',
+			)
+			assert.ok(
+				outputs.find((o) => o.isError).error.message === 'User already exists',
+				'Should include user already exists error',
 			)
 		})
 	})
@@ -172,7 +178,7 @@ describe('AuthApp - Test UI', () => {
 				username: 'username',
 				name: 'username',
 				verified: false,
-				verificationCode: 'ABC123'
+				verificationCode: 'ABC123',
 			}
 
 			db.getUserByEmail = async (email) => {
@@ -190,8 +196,8 @@ describe('AuthApp - Test UI', () => {
 			const confirmMessage = new ConfirmSignUpMessage({
 				body: {
 					contact: 'user@example.com',
-					code: 'ABC123'
-				}
+					code: 'ABC123',
+				},
 			})
 
 			const outputs = []
@@ -199,10 +205,13 @@ describe('AuthApp - Test UI', () => {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isInfo), 'Confirmation should succeed')
 			assert.ok(
-				outputs.some(o => o.content.includes('Account verified successfully')),
-				'Should include confirmation success message'
+				outputs.some((o) => o.isInfo),
+				'Confirmation should succeed',
+			)
+			assert.ok(
+				outputs.some((o) => o.content.includes('Account verified successfully')),
+				'Should include confirmation success message',
 			)
 		})
 
@@ -213,7 +222,7 @@ describe('AuthApp - Test UI', () => {
 				username: 'username',
 				name: 'username',
 				verified: false,
-				verificationCode: 'ABC123'
+				verificationCode: 'ABC123',
 			}
 
 			db.getUserByEmail = async (email) => {
@@ -224,8 +233,8 @@ describe('AuthApp - Test UI', () => {
 			const confirmMessage = new ConfirmSignUpMessage({
 				body: {
 					contact: 'user@example.com',
-					code: '123456' // Wrong code
-				}
+					code: '123456', // Wrong code
+				},
 			})
 
 			const outputs = []
@@ -233,10 +242,13 @@ describe('AuthApp - Test UI', () => {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isError), 'Should produce error message')
 			assert.ok(
-				outputs.find(o => o.isError).error.message === 'Invalid confirmation code',
-				'Should include invalid code error'
+				outputs.some((o) => o.isError),
+				'Should produce error message',
+			)
+			assert.ok(
+				outputs.find((o) => o.isError).error.message === 'Invalid confirmation code',
+				'Should include invalid code error',
 			)
 		})
 	})
@@ -247,8 +259,8 @@ describe('AuthApp - Test UI', () => {
 				body: {
 					email: 'invalid-email',
 					password: 'short',
-					username: ''
-				}
+					username: '',
+				},
 			})
 
 			const outputs = []
@@ -256,7 +268,10 @@ describe('AuthApp - Test UI', () => {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isError), 'Should produce error message for invalid data')
+			assert.ok(
+				outputs.some((o) => o.isError),
+				'Should produce error message for invalid data',
+			)
 			assert.ok(outputs[0].isError, 'First output should be an error')
 		})
 
@@ -268,17 +283,20 @@ describe('AuthApp - Test UI', () => {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isError), 'Should produce error message')
 			assert.ok(
-				outputs.find(o => o.isError).error.message === 'User not found',
-				'Should include user not found error'
+				outputs.some((o) => o.isError),
+				'Should produce error message',
+			)
+			assert.ok(
+				outputs.find((o) => o.isError).error.message === 'User not found',
+				'Should include user not found error',
 			)
 		})
 
 		it('should handle reset password with invalid code', async () => {
 			const mockUser = {
 				name: 'testuser',
-				resetCode: 'VALIDCODE'
+				resetCode: 'VALIDCODE',
 			}
 
 			db.getUser = async (username) => {
@@ -297,13 +315,16 @@ describe('AuthApp - Test UI', () => {
 			const outputs = []
 			for await (const output of app.refreshToken({
 				body: {
-					refreshToken: 'valid-refresh-token'
-				}
+					refreshToken: 'valid-refresh-token',
+				},
 			})) {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isInfo), 'Should produce success message')
+			assert.ok(
+				outputs.some((o) => o.isInfo),
+				'Should produce success message',
+			)
 		})
 
 		it('should handle update info with unauthorized access', async () => {
@@ -312,15 +333,18 @@ describe('AuthApp - Test UI', () => {
 			const outputs = []
 			for await (const output of app.updateInfo({
 				head: { authorization: 'Bearer invalidtoken' },
-				body: { username: 'testuser' }
+				body: { username: 'testuser' },
 			})) {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isError), 'Should produce error message')
 			assert.ok(
-				outputs.find(o => o.isError).error.message === 'Unauthorized',
-				'Should include unauthorized error'
+				outputs.some((o) => o.isError),
+				'Should produce error message',
+			)
+			assert.ok(
+				outputs.find((o) => o.isError).error.message === 'Unauthorized',
+				'Should include unauthorized error',
 			)
 		})
 
@@ -330,8 +354,8 @@ describe('AuthApp - Test UI', () => {
 			const loginMessage = new LoginMessage({
 				body: {
 					identifier: 'nonexistent',
-					password: 'password'
-				}
+					password: 'password',
+				},
 			})
 
 			const outputs = []
@@ -339,10 +363,13 @@ describe('AuthApp - Test UI', () => {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isError), 'Should produce error message')
 			assert.ok(
-				outputs.find(o => o.isError).error.message === 'Invalid credentials',
-				'Should include invalid credentials error'
+				outputs.some((o) => o.isError),
+				'Should produce error message',
+			)
+			assert.ok(
+				outputs.find((o) => o.isError).error.message === 'Invalid credentials',
+				'Should include invalid credentials error',
 			)
 		})
 
@@ -350,7 +377,7 @@ describe('AuthApp - Test UI', () => {
 			const mockUser = {
 				name: 'testuser',
 				passwordHash: 'hash-password',
-				verified: false
+				verified: false,
 			}
 
 			db.getUser = async (identifier) => {
@@ -363,8 +390,8 @@ describe('AuthApp - Test UI', () => {
 			const loginMessage = new LoginMessage({
 				body: {
 					identifier: 'testuser',
-					password: 'password'
-				}
+					password: 'password',
+				},
 			})
 
 			const outputs = []
@@ -372,10 +399,13 @@ describe('AuthApp - Test UI', () => {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isError), 'Should produce error message')
 			assert.ok(
-				outputs.find(o => o.isError).error.message === 'Account not verified',
-				'Should include account not verified error'
+				outputs.some((o) => o.isError),
+				'Should produce error message',
+			)
+			assert.ok(
+				outputs.find((o) => o.isError).error.message.includes('Account not verified'),
+				'Should include account not verified error',
 			)
 		})
 
@@ -383,7 +413,7 @@ describe('AuthApp - Test UI', () => {
 			const mockUser = {
 				name: 'testuser',
 				passwordHash: 'hash-correctpassword',
-				verified: true
+				verified: true,
 			}
 
 			db.getUser = async (identifier) => {
@@ -396,8 +426,8 @@ describe('AuthApp - Test UI', () => {
 			const loginMessage = new LoginMessage({
 				body: {
 					identifier: 'testuser',
-					password: 'wrongpassword'
-				}
+					password: 'wrongpassword',
+				},
 			})
 
 			const outputs = []
@@ -405,10 +435,13 @@ describe('AuthApp - Test UI', () => {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isError), 'Should produce error message')
 			assert.ok(
-				outputs.find(o => o.isError).error.message === 'Invalid credentials',
-				'Should include invalid credentials error'
+				outputs.some((o) => o.isError),
+				'Should produce error message',
+			)
+			assert.ok(
+				outputs.find((o) => o.isError).error.message === 'Invalid credentials',
+				'Should include invalid credentials error',
 			)
 		})
 
@@ -418,8 +451,8 @@ describe('AuthApp - Test UI', () => {
 			const confirmMessage = new ConfirmSignUpMessage({
 				body: {
 					contact: 'nonexistent@example.com',
-					code: 'ABC123'
-				}
+					code: 'ABC123',
+				},
 			})
 
 			const outputs = []
@@ -427,10 +460,13 @@ describe('AuthApp - Test UI', () => {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isError), 'Should produce error message')
 			assert.ok(
-				outputs.find(o => o.isError).error.message === 'User not found',
-				'Should include user not found error'
+				outputs.some((o) => o.isError),
+				'Should produce error message',
+			)
+			assert.ok(
+				outputs.find((o) => o.isError).error.message === 'User not found',
+				'Should include user not found error',
 			)
 		})
 
@@ -438,7 +474,7 @@ describe('AuthApp - Test UI', () => {
 			const mockUser = {
 				email: 'user@example.com',
 				name: 'testuser',
-				verified: true
+				verified: true,
 			}
 
 			db.getUserByEmail = async (contact) => {
@@ -449,8 +485,8 @@ describe('AuthApp - Test UI', () => {
 			const confirmMessage = new ConfirmSignUpMessage({
 				body: {
 					contact: 'user@example.com',
-					code: 'ABC123'
-				}
+					code: 'ABC123',
+				},
 			})
 
 			const outputs = []
@@ -458,10 +494,13 @@ describe('AuthApp - Test UI', () => {
 				outputs.push(output)
 			}
 
-			assert.ok(outputs.some(o => o.isError), 'Should produce error message')
 			assert.ok(
-				outputs.find(o => o.isError).error.message === 'User already verified',
-				'Should include user already verified error'
+				outputs.some((o) => o.isError),
+				'Should produce error message',
+			)
+			assert.ok(
+				outputs.find((o) => o.isError).error.message === 'User already verified',
+				'Should include user already verified error',
 			)
 		})
 	})

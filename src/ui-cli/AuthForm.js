@@ -1,4 +1,4 @@
-import { UIForm } from '@nan0web/ui'
+import { UiForm as UIForm } from '@nan0web/ui'
 
 /**
  * Семантична форма для реєстрації через AuthApp
@@ -22,7 +22,7 @@ export default class AuthForm {
 			state: {},
 			validateValue: validateValue || this._defaultValidateValue.bind(this),
 			validate: validate || this._defaultValidateForm.bind(this),
-			setData: setData || this._defaultSetData.bind(this)
+			setData: setData || this._defaultSetData.bind(this),
 		})
 	}
 
@@ -38,21 +38,21 @@ export default class AuthForm {
 				placeholder: 'user@example.com',
 				help: 'Адреса для підтвердження та сповіщень',
 				type: 'email',
-				required: true
+				required: true,
 			},
 			{
 				name: 'password',
 				label: 'Пароль',
 				help: 'Щонайменше 8 символів',
 				type: 'password',
-				required: true
+				required: true,
 			},
 			{
 				name: 'username',
-				label: 'Ім\'я користувача',
+				label: "Ім'я користувача",
 				help: 'Показуватиметься в профілі',
-				required: true
-			}
+				required: true,
+			},
 		]
 	}
 
@@ -71,7 +71,7 @@ export default class AuthForm {
 			const isValid = !isEmpty && /\S+@\S+\.\S+/.test(value)
 			return {
 				isValid,
-				errors: isValid ? {} : { [name]: 'Некоректна електронна адреса' }
+				errors: isValid ? {} : { [name]: 'Некоректна електронна адреса' },
 			}
 		}
 
@@ -79,7 +79,7 @@ export default class AuthForm {
 			const isValid = !isEmpty && value.length >= 8
 			return {
 				isValid,
-				errors: isValid ? {} : { [name]: 'Пароль має містити щонайменше 8 символів' }
+				errors: isValid ? {} : { [name]: 'Пароль має містити щонайменше 8 символів' },
 			}
 		}
 
@@ -87,7 +87,7 @@ export default class AuthForm {
 			const isValid = !isEmpty && value.length >= 3
 			return {
 				isValid,
-				errors: isValid ? {} : { [name]: 'Ім\'я має містити щонайменше 3 символи' }
+				errors: isValid ? {} : { [name]: "Ім'я має містити щонайменше 3 символи" },
 			}
 		}
 
@@ -103,7 +103,7 @@ export default class AuthForm {
 		const isValid = !!state.email && !!state.password && !!state.username
 		return {
 			isValid,
-			errors: isValid ? {} : { general: 'Будь ласка, заповніть усі поля' }
+			errors: isValid ? {} : { general: 'Будь ласка, заповніть усі поля' },
 		}
 	}
 

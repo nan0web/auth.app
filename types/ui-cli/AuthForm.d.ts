@@ -36,4 +36,4 @@ export default class AuthForm {
      */
     private _defaultSetData;
 }
-import { UIForm } from '@nan0web/ui';
+import { UiForm as UIForm } from '@nan0web/ui';

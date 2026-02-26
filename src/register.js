@@ -29,7 +29,7 @@ export default {
 					const { default: createApiServer } = await import('./ui-api/main.js')
 					createApiServer().applyRoutes(router)
 				},
-				owner: '@nan0web/auth.app'
+				owner: '@nan0web/auth.app',
 			},
 			cli: {
 				command: configuration.cli?.command || namespace,
@@ -37,15 +37,27 @@ export default {
 					const { default: cliMain } = await import('./ui-cli/main.js')
 					return cliMain
 				},
-				owner: '@nan0web/auth.app'
+				owner: '@nan0web/auth.app',
 			},
 			react: {
 				namespace,
 				setup: (componentRegistry) => {
-					componentRegistry.register('Auth.LoginForm', () => import('./ui-react/auth/LoginForm.jsx'))
+					componentRegistry.register(
+						'Auth.LoginForm',
+						() => import('./ui-react/auth/LoginForm.jsx'),
+					)
 				},
-				owner: '@nan0web/auth.app'
-			}
+				owner: '@nan0web/auth.app',
+			},
+			service: {
+				setup: async (options = {}) => {
+					const { default: AuthApp } = await import('./AuthApp.js')
+					const app = new AuthApp(options)
+					await app.init()
+					return app
+				},
+				owner: '@nan0web/auth.app',
+			},
 		}
-	}
+	},
 }

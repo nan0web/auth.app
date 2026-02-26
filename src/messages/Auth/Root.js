@@ -1,4 +1,4 @@
-import LogInMessage from "./LogIn.js"
+import LogInMessage from './LogIn.js'
 
 export class RootBody {
 	/** @type {boolean} */
@@ -13,8 +13,8 @@ export default class Root {
 	/** @type {RootBody} */
 	body
 
-	static name = "auth"
-	static help = "User authentication commands"
+	static name = 'auth'
+	static help = 'User authentication commands'
 	static Children = [LogInMessage]
 
 	constructor(input = {}) {

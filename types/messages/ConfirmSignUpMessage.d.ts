@@ -12,6 +12,7 @@
  * - What helper texts to show
  */
 export default class ConfirmSignUpMessage extends InputMessage {
+    static name: string;
     /**
      * Creates an instance from input
      * @param {any} input - Input data
@@ -25,7 +26,7 @@ export default class ConfirmSignUpMessage extends InputMessage {
      * Returns errors for each field
      * @returns {Array<string|Array<string,Object>>}
      */
-    get errors(): (string | string[])[];
+    get errors(): Array<string | Array<string, any>>;
     get contactLabel(): string;
     get contactHelp(): string;
     get contactPlaceholder(): string;

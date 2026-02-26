@@ -22,7 +22,7 @@ export default class ApiRouter {
 	 * Додає маршрути на основі доменної моделі
 	 * @param {Function} Message - Клас доменного повідомлення
 	 */
-	add(Message, basePath = "/api") {
+	add(Message, basePath = '/api') {
 		this.#addRoutes(Message, basePath, [])
 		return this
 	}
@@ -59,11 +59,11 @@ export default class ApiRouter {
 	 */
 	#getAllowedMethods(Message) {
 		// За замовчуванням всі команди - POST
-		const methods = ["post"]
+		const methods = ['post']
 
 		// Перевіряємо, чи можна використовувати GET
 		if (this.#canUseGet(Message)) {
-			methods.push("get")
+			methods.push('get')
 		}
 
 		return methods
@@ -73,7 +73,7 @@ export default class ApiRouter {
 	 * Перевіряє, чи може команда використовувати GET метод
 	 */
 	#canUseGet(Message) {
-		return true; // Наразі для всіх, можна додати логіку
+		return true // Наразі для всіх, можна додати логіку
 	}
 
 	/**
@@ -87,7 +87,7 @@ export default class ApiRouter {
 				// Створюємо тіло повідомлення з даних запиту
 				let body
 
-				if (method === "get") {
+				if (method === 'get') {
 					body = req.query
 				} else {
 					body = req.body
@@ -100,8 +100,8 @@ export default class ApiRouter {
 				if (!msg.isValid) {
 					const errors = msg.getErrors()
 					return res.status(400).json({
-						error: "Validation failed",
-						details: errors
+						error: 'Validation failed',
+						details: errors,
 					})
 				}
 
@@ -109,16 +109,16 @@ export default class ApiRouter {
 				const results = []
 				for await (const output of this.app.run(msg)) {
 					if (output.isError) throw new Error(output.content)
-						results.push(output.content)
+					results.push(output.content)
 				}
 
 				res.json({
 					success: true,
-					data: results.length === 1 ? results[0] : results
+					data: results.length === 1 ? results[0] : results,
 				})
 			} catch (error) {
 				res.status(400).json({
-					error: error.message
+					error: error.message,
 				})
 			}
 		})

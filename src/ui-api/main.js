@@ -1,7 +1,7 @@
-import { createServer } from "@nan0web/http-node"
-import ApiRouter from "./router.js"
-import AuthMessage from "../messages/Auth/Root.js"
-import App from "../AuthApp.js"
+import { createServer } from '@nan0web/http-node'
+import ApiRouter from './router.js'
+import AuthMessage from '../messages/Auth/Root.js'
+import App from '../AuthApp.js'
 
 /**
  * @docs
@@ -18,11 +18,10 @@ import App from "../AuthApp.js"
  */
 export default function createServer2() {
 	const app = new App()
-	const router = new ApiRouter(app)
-		.add(AuthMessage)
+	const router = new ApiRouter(app).add(AuthMessage)
 
 	return createServer({
-		routes: router.routes
+		routes: router.routes,
 	})
 }
 
@@ -30,7 +29,7 @@ export default function createServer2() {
 if (import.meta.url === `file://${process.argv[1]}`) {
 	const server = createServer2()
 	server.listen(3000, () => {
-		console.log("API server running at http://localhost:3000")
-		console.log("Try POST /api/auth/login with { username, password } body")
+		console.log('API server running at http://localhost:3000')
+		console.log('Try POST /api/auth/login with { username, password } body')
 	})
 }

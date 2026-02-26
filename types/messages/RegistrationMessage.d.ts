@@ -43,7 +43,7 @@ export default class RegistrationMessage extends I18nMessage {
      * Validates message and returns errors for every field
      * @returns {Array<string|Array<string,Object>>}
      */
-    get errors(): (string | string[])[];
+    get errors(): Array<string | Array<string, any>>;
 }
 export type RegistrationBody = {
     /**
@@ -55,4 +55,4 @@ export type RegistrationBody = {
      */
     password: string;
 };
-import { I18nMessage } from "@nan0web/co";
+import { I18nMessage } from '@nan0web/co';

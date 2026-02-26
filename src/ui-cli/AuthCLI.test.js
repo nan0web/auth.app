@@ -1,10 +1,10 @@
 import { describe, it, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert'
-import { CLIInputAdapter } from '@nan0web/ui-cli'
+import { CLiInputAdapter as CLIInputAdapter } from '@nan0web/ui-cli'
 import { CancelError } from '@nan0web/ui'
 import InMemoryDB from '@nan0web/db'
 import AuthCLI from './AuthCLI.js'
-import { SignUpMessage, ConfirmSignUpMessage, LoginMessage } from "../messages/index.js"
+import { SignUpMessage, ConfirmSignUpMessage, LoginMessage } from '../messages/index.js'
 
 describe('AuthCLI', () => {
 	let cli
@@ -12,9 +12,9 @@ describe('AuthCLI', () => {
 
 	beforeEach(() => {
 		db = new InMemoryDB()
-		db.saveVerificationCode = async () => { }
-		db.create = async () => { }
-		db.confirmUser = async () => { }
+		db.saveVerificationCode = async () => {}
+		db.create = async () => {}
+		db.confirmUser = async () => {}
 		db.authenticate = async () => ({})
 
 		cli = new AuthCLI({ db })
@@ -22,13 +22,13 @@ describe('AuthCLI', () => {
 		// Mock adapter methods
 		cli.adapter = Object.assign(new CLIInputAdapter(), {
 			logger: {
-				error: () => { },
-				info: () => { },
-				success: () => { }
+				error: () => {},
+				info: () => {},
+				success: () => {},
 			},
 			requestForm: () => Promise.resolve({}),
 			requestInput: () => Promise.resolve(''),
-			requestSelect: () => Promise.resolve('')
+			requestSelect: () => Promise.resolve(''),
 		})
 	})
 
@@ -39,25 +39,23 @@ describe('AuthCLI', () => {
 	describe('signup', () => {
 		it('should collect valid user data and process signup', async () => {
 			// Mock form
-			cli.adapter.requestForm = () => Promise.resolve({
-				form: {
-					state: {
-						email: 'user@example.com',
-						password: 'password123',
-						username: 'username'
-					}
-				}
-			})
+			cli.adapter.requestForm = () =>
+				Promise.resolve({
+					form: {
+						state: {
+							email: 'user@example.com',
+							password: 'password123',
+							username: 'username',
+						},
+					},
+				})
 
 			// Mock message stream from app
 			cli.app.run = async function* ({ action, body }) {
 				assert.strictEqual(action, 'sign-up')
 				yield {
 					isInfo: true,
-					content: [
-						'Registration successful',
-						'Check your email to confirm registration'
-					]
+					content: ['Registration successful', 'Check your email to confirm registration'],
 				}
 			}
 
@@ -83,24 +81,22 @@ describe('AuthCLI', () => {
 
 		it('should handle validation errors', async () => {
 			// Mock form with invalid input
-			cli.adapter.requestForm = () => Promise.resolve({
-				form: {
-					state: {
-						email: 'invalid-email',
-						password: 'short',
-						username: 'username'
-					}
-				}
-			})
+			cli.adapter.requestForm = () =>
+				Promise.resolve({
+					form: {
+						state: {
+							email: 'invalid-email',
+							password: 'short',
+							username: 'username',
+						},
+					},
+				})
 
 			// Mock message stream from app
 			cli.app.run = async function* ({ action, body }) {
 				yield {
 					isError: true,
-					content: [
-						'Email is invalid',
-						'Password must be at least 8 characters'
-					]
+					content: ['Email is invalid', 'Password must be at least 8 characters'],
 				}
 			}
 
@@ -115,24 +111,22 @@ describe('AuthCLI', () => {
 	describe('confirmSignup', () => {
 		it('should collect confirmation data and process confirmation', async () => {
 			// Mock form
-			cli.adapter.requestForm = () => Promise.resolve({
-				form: {
-					state: {
-						contact: 'user@example.com',
-						code: 'ABC123'
-					}
-				}
-			})
+			cli.adapter.requestForm = () =>
+				Promise.resolve({
+					form: {
+						state: {
+							contact: 'user@example.com',
+							code: 'ABC123',
+						},
+					},
+				})
 
 			// Mock message stream from app
 			cli.app.run = async function* ({ action, body }) {
 				assert.strictEqual(action, 'confirm-signup')
 				yield {
 					isInfo: true,
-					content: [
-						'Account verified successfully',
-						'You are now part of our community'
-					]
+					content: ['Account verified successfully', 'You are now part of our community'],
 				}
 			}
 
@@ -147,24 +141,22 @@ describe('AuthCLI', () => {
 	describe('login', () => {
 		it('should collect login data and process login', async () => {
 			// Mock form
-			cli.adapter.requestForm = () => Promise.resolve({
-				form: {
-					state: {
-						identifier: 'testuser',
-						password: 'password123'
-					}
-				}
-			})
+			cli.adapter.requestForm = () =>
+				Promise.resolve({
+					form: {
+						state: {
+							identifier: 'testuser',
+							password: 'password123',
+						},
+					},
+				})
 
 			// Mock message stream from app
 			cli.app.run = async function* ({ action, body }) {
 				assert.strictEqual(action, 'login')
 				yield {
 					isInfo: true,
-					content: [
-						'Welcome!',
-						'You have been successfully logged in'
-					]
+					content: ['Welcome!', 'You have been successfully logged in'],
 				}
 			}
 
@@ -183,14 +175,18 @@ describe('AuthCLI', () => {
 				body: {
 					email: 'test@example.com',
 					password: 'password123',
-					username: 'testuser'
-				}
+					username: 'testuser',
+				},
 			})
 
 			assert.ok(message.emailLabel, 'Should have emailLabel')
 			assert.ok(message.passwordLabel, 'Should have passwordLabel')
 			assert.ok(message.usernameLabel, 'Should have usernameLabel')
-			assert.strictEqual(typeof message.isValid, 'boolean', 'Should have isValid property as boolean')
+			assert.strictEqual(
+				typeof message.isValid,
+				'boolean',
+				'Should have isValid property as boolean',
+			)
 			assert.ok(Array.isArray(message.errors), 'Should have errors as array')
 		})
 
@@ -199,13 +195,17 @@ describe('AuthCLI', () => {
 			const message = new ConfirmSignUpMessage({
 				body: {
 					contact: 'test@example.com',
-					code: '123456'
-				}
+					code: '123456',
+				},
 			})
 
 			assert.ok(message.contactLabel, 'Should have contactLabel')
 			assert.ok(message.codeLabel, 'Should have codeLabel')
-			assert.strictEqual(typeof message.isValid, 'boolean', 'Should have isValid property as boolean')
+			assert.strictEqual(
+				typeof message.isValid,
+				'boolean',
+				'Should have isValid property as boolean',
+			)
 			assert.ok(Array.isArray(message.errors), 'Should have errors as array')
 		})
 
@@ -214,13 +214,17 @@ describe('AuthCLI', () => {
 			const message = new LoginMessage({
 				body: {
 					identifier: 'testuser',
-					password: 'password123'
-				}
+					password: 'password123',
+				},
 			})
 
 			assert.ok(message.identifierLabel, 'Should have identifierLabel')
 			assert.ok(message.passwordLabel, 'Should have passwordLabel')
-			assert.strictEqual(typeof message.isValid, 'boolean', 'Should have isValid property as boolean')
+			assert.strictEqual(
+				typeof message.isValid,
+				'boolean',
+				'Should have isValid property as boolean',
+			)
 			assert.ok(Array.isArray(message.errors), 'Should have errors as array')
 		})
 	})

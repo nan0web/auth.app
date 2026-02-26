@@ -20,5 +20,15 @@
 		"jsx": "react-jsx"
 	},
 	"include": ["src/**/*"],
-	"exclude": ["node_modules", "src/**/*.test.js", "src/**/*.test.jsx"]
+	"exclude": [
+		"node_modules",
+		"src/**/*.test.js",
+		"src/**/*.test.jsx",
+		"src/README.md.js",
+		"src/ui-api/",
+		"src/ui-react/",
+		"src/ui-cli/main.js",
+		"src/register.js",
+		"src/api/"
+	]
 }

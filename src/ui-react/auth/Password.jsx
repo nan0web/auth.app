@@ -15,12 +15,10 @@ export default function PasswordField({ value, onChange, errors }) {
 				type="password"
 				id="password"
 				value={value}
-				onChange={e => onChange(e.target.value)}
-				className={errors?.password ? "invalid" : ""}
+				onChange={(e) => onChange(e.target.value)}
+				className={errors?.password ? 'invalid' : ''}
 			/>
-			{errors?.password && (
-				<span className="error">{errors.password}</span>
-			)}
+			{errors?.password && <span className="error">{errors.password}</span>}
 		</div>
 	)
 }

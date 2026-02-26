@@ -37,4 +37,4 @@ export type UpdateInfoBody = {
      */
     gender: number;
 };
-import AuthorizedMessage from "./AuthorizedMessage.js";
+import AuthorizedMessage from './AuthorizedMessage.js';

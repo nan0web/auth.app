@@ -13,8 +13,8 @@ import { LogIn } from '../app/messages/Auth/LogIn.js'
  * - [x] Динамічно формується на основі метаданих Body
  */
 export default function LoginForm({ onSubmit }) {
-	const [username, setUsername] = useState("")
-	const [password, setPassword] = useState("")
+	const [username, setUsername] = useState('')
+	const [password, setPassword] = useState('')
 	const [remember, setRemember] = useState(false)
 	const [errors, setErrors] = useState({})
 
@@ -57,18 +57,10 @@ export default function LoginForm({ onSubmit }) {
 				Body={Body}
 			/>
 
-			<CheckboxField
-				name="remember"
-				value={remember}
-				onChange={setRemember}
-				Body={Body}
-			/>
+			<CheckboxField name="remember" value={remember} onChange={setRemember} Body={Body} />
 
-			<button
-				type="submit"
-				disabled={Object.keys(errors).length > 0}
-			>
-				{Body.name === "login" ? "Log In" : "Continue"}
+			<button type="submit" disabled={Object.keys(errors).length > 0}>
+				{Body.name === 'login' ? 'Log In' : 'Continue'}
 			</button>
 		</form>
 	)

@@ -16,14 +16,12 @@ export default function UsernameField({ value, onChange, errors }) {
 				type="text"
 				id="username"
 				value={value}
-				onChange={e => onChange(e.target.value)}
-				className={errors?.username ? "invalid" : ""}
+				onChange={(e) => onChange(e.target.value)}
+				className={errors?.username ? 'invalid' : ''}
 				placeholder="your_username"
 				autoComplete="username"
 			/>
-			{errors?.username && (
-				<span className="error">{errors.username}</span>
-			)}
+			{errors?.username && <span className="error">{errors.username}</span>}
 			<small>3+ characters, latin only, no spaces</small>
 		</div>
 	)

@@ -16,48 +16,97 @@ export default class AuthCLI {
     app: AuthApp;
     adapter: CLIInputAdapter;
     logger: any;
-    /**
-     * Requests registration data through structured form
-     */
-    signup(): Promise<any>;
-    /**
-     * Creates field definitions for registration form
-     * @private
-     */
-    private _createSignupFields;
-    /**
-     * Validates individual field
-     * @param {string} name - Field name
-     * @param {string} value - Field value
-     * @private
-     */
-    private _validateFieldValue;
-    /**
-     * Full form validation
-     * @param {Object} state - Form data
-     * @private
-     */
-    private _validateForm;
-    /**
-     * Updates form state
-     * @param {Object} state - Current state
-     * @param {Object} newData - New data
-     * @private
-     */
-    private _setData;
-    /**
-     * Processes messages from application and displays them in terminal
-     * @param {string} action - Action name
-     * @param {Object} input - Input data
-     * @returns {Promise<Object>} Execution result
-     */
-    processMessages(action: string, input: any): Promise<any>;
+    commands: {
+        signup: {
+            title: string;
+            fn: (input: SignUpMessage) => AsyncGenerator<OutputMessage, void, unknown>;
+        };
+        confirm: {
+            title: string;
+            fn: (input: ConfirmSignUpMessage) => AsyncGenerator<OutputMessage, void, unknown>;
+        };
+        login: {
+            title: string;
+            fn: (input: LoginMessage) => AsyncGenerator<OutputMessage, void, unknown>;
+        };
+        forgot: {
+            title: string;
+            fn: (input: {
+                body: {
+                    username: string;
+                };
+            }) => AsyncGenerator<OutputMessage, void, unknown>;
+        };
+        reset: {
+            title: string;
+            fn: (input: {
+                body: {
+                    username: string;
+                    code: string;
+                    password: string;
+                };
+            }) => AsyncGenerator<OutputMessage, void, unknown>;
+        };
+        info: {
+            title: string;
+            fn: (input: import("../messages/UpdateInfoMessage.js").default) => AsyncGenerator<OutputMessage, void, unknown>;
+        };
+        refresh: {
+            title: string;
+            fn: (input: {
+                body: {
+                    refreshToken: string;
+                };
+            }) => AsyncGenerator<OutputMessage, void, unknown>;
+        };
+    };
+    signup(): Promise<{
+        success: boolean;
+        messages: OutputMessage[];
+        cancelled?: undefined;
+    } | {
+        cancelled: boolean;
+        success?: undefined;
+        messages?: undefined;
+    }>;
+    confirmSignup(): Promise<{
+        success: boolean;
+        messages: OutputMessage[];
+        cancelled?: undefined;
+    } | {
+        cancelled: boolean;
+        success?: undefined;
+        messages?: undefined;
+    }>;
+    login(): Promise<{
+        success: boolean;
+        messages: OutputMessage[];
+        cancelled?: undefined;
+    } | {
+        cancelled: boolean;
+        success?: undefined;
+        messages?: undefined;
+    }>;
+    _handleInteractive(MessageClass: any): Promise<{
+        success: boolean;
+        messages: OutputMessage[];
+        cancelled?: undefined;
+    } | {
+        cancelled: boolean;
+        success?: undefined;
+        messages?: undefined;
+    }>;
+    run(): Promise<void>;
     /**
      * Displays message in terminal
-     * @param {Object} message - Message object with isError, isInfo, isSuccess properties and content array
+     * @param {OutputMessage} message - Message object with isError, isInfo, isSuccess properties and content array
      * @private
      */
     private _renderMessage;
 }
 import AuthApp from '../AuthApp.js';
-import { CLIInputAdapter } from '@nan0web/ui-cli';
+import { CLiInputAdapter as CLIInputAdapter } from '@nan0web/ui-cli';
+import { SignUpMessage } from '../messages/index.js';
+import { OutputMessage } from '@nan0web/co';
+import { ConfirmSignUpMessage } from '../messages/index.js';
+import { LoginMessage } from '../messages/index.js';

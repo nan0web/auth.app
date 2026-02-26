@@ -1,4 +1,4 @@
-import AuthorizedMessage from "./AuthorizedMessage.js"
+import AuthorizedMessage from './AuthorizedMessage.js'
 
 /**
  * @typedef {Object} UpdateInfoBody
@@ -13,40 +13,33 @@ import AuthorizedMessage from "./AuthorizedMessage.js"
  * Extends AuthorizedMessage to include authorization requirements
  */
 export default class UpdateInfoMessage extends AuthorizedMessage {
-  /** @type {UpdateInfoBody} */
-  body = {
-    username: "",
-    firstName: "",
-    lastName: "",
-    gender: -1,
-  }
-  
-  constructor(input = {}) {
-    super(input)
-    const {
-      body = this.body,
-    } = input
-    const {
-      username = "",
-      firstName = "",
-      lastName = "",
-      gender = -1,
-    } = body ?? {}
-    this.body = {
-      username: String(username),
-      firstName: String(firstName),
-      lastName: String(lastName),
-      gender: Number(gender),
-    }
-  }
-  
-  /**
-   * Creates an instance from input
-   * @param {any} input - Input data
-   * @return {UpdateInfoMessage}
-   */
-  static from(input) {
-    if (input instanceof UpdateInfoMessage) return input
-    return new UpdateInfoMessage(input)
-  }
+	/** @type {UpdateInfoBody} */
+	body = {
+		username: '',
+		firstName: '',
+		lastName: '',
+		gender: -1,
+	}
+
+	constructor(input = {}) {
+		super(input)
+		const { body = this.body } = input
+		const { username = '', firstName = '', lastName = '', gender = -1 } = body ?? {}
+		this.body = {
+			username: String(username),
+			firstName: String(firstName),
+			lastName: String(lastName),
+			gender: Number(gender),
+		}
+	}
+
+	/**
+	 * Creates an instance from input
+	 * @param {any} input - Input data
+	 * @return {UpdateInfoMessage}
+	 */
+	static from(input) {
+		if (input instanceof UpdateInfoMessage) return input
+		return new UpdateInfoMessage(input)
+	}
 }

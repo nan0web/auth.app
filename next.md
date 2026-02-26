@@ -1,49 +1,58 @@
-1. **auth.app** (Priority 1: Core для всіх).
-   - **Структура** (як ви описали):
-     ```
-     apps/auth.app/
-     ├── src/
-     │   └── ui/
-     │       ├── api/
-     │       │   └── AuthMiddleware.js  # Middleware для server (check token/roles)
-     │       └── react-bootstrap/       # UI (React for editor? Or vanilla? Assume Bootstrap CSS + JS)
-     │           └── Editor/
-     │               ├── Users/
-     │               │   ├── List.jsx   # Table of users (filter by role)
-     │               │   ├── Create.jsx # Reg form (Membership fields)
-     │               │   ├── Update.jsx # Edit profile/roles
-     │               │   ├── Access.jsx # Role assignments (drag-drop?)
-     │               │   └── Delete.jsx # Bulk delete
-     │               └── Roles/
-     │                   ├── List.jsx   # Roles table (from config)
-     │                   ├── Create.jsx # New role + perms
-     │                   ├── Update.jsx
-     │                   ├── Access.jsx # Assign to users/groups
-     │                   └── Delete.jsx
-     │               └── Tokens/
-     │                   └── List.jsx   # Active tokens (revoke)
-     └── package.json              # deps: react-bootstrap, Membership from auth-core
-     ├── README.md.js              # Tests/docs
-     └── index.js                  # Export as per pattern
-     ```
-   - **Реалізація**: Vanilla core + React for Editor (if needed; else Bootstrap JS). Middleware: Extend http-node (add to req.user = Membership).
-   - **Тести (README.md.js + test:scenes)**:
-     - Unit: "How to create user with membership?" – new Membership({roles: ['user']}), assert.can('read', 'news').
-     - Scenes (Playwright): Open auth.app → Register → Verify → Login → Edit roles → Assert redirect to dashboard.
-   - **Export**:
-     ```js
-     import AuthMiddleware from './src/ui/api/AuthMiddleware.js'
-     import UsersList from './src/ui/react-bootstrap/Editor/Users/List.jsx'
+# 🔐 auth.app — next.md
 
-     export default {
-       App: class AuthApp { /* init UI */ },
-       ui: {
-         api: { Router: null, Middleware: AuthMiddleware },
-         "react-bootstrap": {
-           components: [["UsersList", () => import('./src/ui/react-bootstrap/Editor/Users/List.jsx')]],
-           // ... other (Create, Update, etc.)
-         }
-       }
-     }
-     ```
-   - **Мілстоун**: Working reg/login + role UI. pnpm test + test:scenes = green.
+> **Версія**: 1.0.0
+> **Дата**: 2026-02-25
+
+---
+
+## ✅ Завершено (2026-02-25)
+
+### Стабілізація + deps upgrade
+
+- [x] `@nan0web/auth-core` → `^1.1.2` (trailing slash fix, root path fix)
+- [x] `@nan0web/auth-node` → `^1.1.1` (делегація до core, clean tarball)
+- [x] TypeScript build — 0 помилок (WIP адаптери excluded)
+- [x] `knip` — configured, clean
+- [x] `test:all` конвеєр: test → test:docs → build → knip → audit
+- [x] Скрипти: `pnpm play`, `pnpm cli`, `pnpm api`
+- [x] 85/85 тестів pass
+
+### Раніше завершено
+
+- [x] Phase 1: Stabilization — 85/85 tests
+- [x] Phase 2: Sun.app Integration — `linkSoulId`, `registerForCommunity`
+
+---
+
+## 🔴 Наступні кроки
+
+### 1. API стабілізація
+
+- `src/api/AuthAPI.js` — залежить від `@nan0web/http` (не в deps)
+- `src/ui-api/main.js` — потребує рефакторингу
+- Включити назад у `tsconfig.json` після фіксу
+
+### 2. React UI
+
+- `src/ui-react/` — WIP, missing JSX files (`RememberMe.jsx`, `RegisterForm.jsx`)
+- Потребує інтеграцію з `@nan0web/ui-react` і `@nan0web/ui-core`
+- Створити `ui-react/app.js` для реєстрації компонентів
+
+### 3. Strategic SSO & OIDC (Future)
+
+- Social Auth MVP (Google/Microsoft/Facebook)
+- OIDC Layer (`/.well-known/openid-configuration`)
+
+---
+
+## 📊 Поточний стан
+
+| Метрика     | Значення               |
+| ----------- | ---------------------- |
+| Тести       | ✅ 85/85 pass          |
+| Build (tsc) | ✅ pass                |
+| Knip        | ✅ pass                |
+| Audit       | ✅ pass                |
+| CLI         | ✅ завершено (v2.2.1)  |
+| API         | 🟡 needs @nan0web/http |
+| React UI    | 🔴 WIP                 |

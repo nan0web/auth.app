@@ -21,15 +21,15 @@ export function TextField({ name, value, onChange, errors, Body }) {
 				id={name}
 				name={name}
 				value={value}
-				onChange={e => onChange(e.target.value)}
+				onChange={(e) => onChange(e.target.value)}
 				placeholder={placeholder}
-				className={errors?.[name] ? "invalid" : ""}
+				className={errors?.[name] ? 'invalid' : ''}
 				minLength={fieldConfig.minlength}
 				maxLength={fieldConfig.maxlength}
 			/>
 			{errors?.[name] && (
 				<span className="error">
-					{Array.isArray(errors[name]) ? errors[name].join(", ") : errors[name]}
+					{Array.isArray(errors[name]) ? errors[name].join(', ') : errors[name]}
 				</span>
 			)}
 			{fieldConfig.help && <small>{fieldConfig.help}</small>}
@@ -39,8 +39,8 @@ export function TextField({ name, value, onChange, errors, Body }) {
 
 export function PasswordField({ name, value, onChange, errors, Body }) {
 	const fieldConfig = Body[name] || {}
-	const placeholder = fieldConfig.placeholder || "Enter password"
-	const label = fieldConfig.label || "Password"
+	const placeholder = fieldConfig.placeholder || 'Enter password'
+	const label = fieldConfig.label || 'Password'
 
 	return (
 		<div className="field">
@@ -50,14 +50,14 @@ export function PasswordField({ name, value, onChange, errors, Body }) {
 				id={name}
 				name={name}
 				value={value}
-				onChange={e => onChange(e.target.value)}
+				onChange={(e) => onChange(e.target.value)}
 				placeholder={placeholder}
-				className={errors?.[name] ? "invalid" : ""}
+				className={errors?.[name] ? 'invalid' : ''}
 				minLength={fieldConfig.minlength}
 			/>
 			{errors?.[name] && (
 				<span className="error">
-					{Array.isArray(errors[name]) ? errors[name].join(", ") : errors[name]}
+					{Array.isArray(errors[name]) ? errors[name].join(', ') : errors[name]}
 				</span>
 			)}
 			{fieldConfig.help && <small>{fieldConfig.help}</small>}
@@ -76,7 +76,7 @@ export function CheckboxField({ name, value, onChange, Body }) {
 					type="checkbox"
 					name={name}
 					checked={value}
-					onChange={e => onChange(e.target.checked)}
+					onChange={(e) => onChange(e.target.checked)}
 				/>
 				{label}
 			</label>

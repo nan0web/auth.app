@@ -11,19 +11,19 @@ import { createRouter } from '@nan0web/http'
 
 export default class AuthAPI {
 	constructor({ db, router, tokenManager, logger, tokenRotationRegistry }) {
-		this.db = db;
-		this.app = new AuthApp({ db, tokenManager, logger, tokenRotationRegistry });
-		this.router = router || createRouter();
+		this.db = db
+		this.app = new AuthApp({ db, tokenManager, logger, tokenRotationRegistry })
+		this.router = router || createRouter()
 	}
 
 	/**
 	 * Налаштовує маршрути для API
 	 */
 	setupRoutes() {
-		this.router.post('/auth/signup', this.handleSignup.bind(this));
-		this.router.post('/auth/confirm', this.handleConfirm.bind(this));
-		this.router.post('/auth/login', this.handleLogin.bind(this));
-		return this.router;
+		this.router.post('/auth/signup', this.handleSignup.bind(this))
+		this.router.post('/auth/confirm', this.handleConfirm.bind(this))
+		this.router.post('/auth/login', this.handleLogin.bind(this))
+		return this.router
 	}
 
 	/**
@@ -34,12 +34,12 @@ export default class AuthAPI {
 			const result = await this.processMessage('sign-up', {
 				email: req.body.email,
 				username: req.body.username,
-				password: req.body.password
-			});
+				password: req.body.password,
+			})
 
-			this.sendResponse(res, result);
+			this.sendResponse(res, result)
 		} catch (error) {
-			this.handleError(res, error);
+			this.handleError(res, error)
 		}
 	}
 
@@ -50,12 +50,12 @@ export default class AuthAPI {
 		try {
 			const result = await this.processMessage('confirm-signup', {
 				contact: req.body.contact,
-				code: req.body.code
-			});
+				code: req.body.code,
+			})
 
-			this.sendResponse(res, result);
+			this.sendResponse(res, result)
 		} catch (error) {
-			this.handleError(res, error);
+			this.handleError(res, error)
 		}
 	}
 
@@ -66,12 +66,12 @@ export default class AuthAPI {
 		try {
 			const result = await this.processMessage('login', {
 				identifier: req.body.identifier,
-				password: req.body.password
-			});
+				password: req.body.password,
+			})
 
-			this.sendResponse(res, result);
+			this.sendResponse(res, result)
 		} catch (error) {
-			this.handleError(res, error);
+			this.handleError(res, error)
 		}
 	}
 
@@ -80,45 +80,45 @@ export default class AuthAPI {
 	 * @returns {Promise<Array>}
 	 */
 	async processMessage(action, data) {
-		const results = [];
-		const messageStream = this.app.run({ action, body: data });
+		const results = []
+		const messageStream = this.app.run({ action, body: data })
 
 		for await (const message of messageStream) {
-			results.push(message);
+			results.push(message)
 		}
 
-		return results;
+		return results
 	}
 
 	/**
 	 * Відправляє відповідь з повідомленнями
 	 */
 	sendResponse(res, messages) {
-		const lastMessage = messages[messages.length - 1];
+		const lastMessage = messages[messages.length - 1]
 
 		if (lastMessage && lastMessage.isError) {
 			res.status(400).json({
 				success: false,
-				errors: lastMessage.content.map(msg => ({
+				errors: lastMessage.content.map((msg) => ({
 					code: typeof msg === 'object' && msg.key ? msg.key : 'error',
 					message: typeof msg === 'object' && msg.message ? msg.message : String(msg),
-					params: typeof msg === 'object' && msg.params ? msg.params : {}
-				}))
-			});
+					params: typeof msg === 'object' && msg.params ? msg.params : {},
+				})),
+			})
 		} else {
 			res.status(200).json({
 				success: true,
 				messages: messages
-					.filter(m => m.isInfo || m.isSuccess)
-					.map(m => ({
+					.filter((m) => m.isInfo || m.isSuccess)
+					.map((m) => ({
 						type: m.type,
-						content: m.content.map(content => (
-							typeof content === 'object' && content.key ?
-								{ key: content.key, params: content.params } :
-								String(content)
-						))
-					}))
-			});
+						content: m.content.map((content) =>
+							typeof content === 'object' && content.key
+								? { key: content.key, params: content.params }
+								: String(content),
+						),
+					})),
+			})
 		}
 	}
 
@@ -126,16 +126,16 @@ export default class AuthAPI {
 	 * Обробка помилок
 	 */
 	handleError(res, error) {
-		console.error('API Error:', error);
+		console.error('API Error:', error)
 		res.status(500).json({
 			success: false,
 			errors: [
 				{
 					code: 'server_error',
 					message: 'Internal server error',
-					original: process.env.NODE_ENV === 'development' ? String(error.message) : undefined
-				}
-			]
-		});
+					original: process.env.NODE_ENV === 'development' ? String(error.message) : undefined,
+				},
+			],
+		})
 	}
 }

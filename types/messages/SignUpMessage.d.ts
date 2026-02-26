@@ -1,9 +1,13 @@
 export default class SignUpMessage extends InputMessage {
+    /** @type {Object} */
+    static name: any;
     static from(input: any): SignUpMessage;
     constructor(input?: {});
-    /** @type {Object} */
-    body: any;
-    get isValid(): any;
+    body: {
+        email: string;
+        password: string;
+        username: string;
+    };
     get errors(): (string | (string | {
         min: number;
     })[])[];
