@@ -12,7 +12,7 @@ export default class ApiRouter {
 	#routes = new Map()
 
 	/**
-	 * @param {Function} app - Додаток для обробки запитів
+	 * @param {import('../AuthApp.js').default} app - Додаток для обробки запитів
 	 */
 	constructor(app) {
 		this.app = app
@@ -108,7 +108,7 @@ export default class ApiRouter {
 				// Обробка через доменну логіку
 				const results = []
 				for await (const output of this.app.run(msg)) {
-					if (output.isError) throw new Error(output.content)
+					if (output.isError) throw new Error(String(output.content))
 					results.push(output.content)
 				}
 
@@ -117,8 +117,9 @@ export default class ApiRouter {
 					data: results.length === 1 ? results[0] : results,
 				})
 			} catch (error) {
+				const err = /** @type {Error} */ (error)
 				res.status(400).json({
-					error: error.message,
+					error: err.message,
 				})
 			}
 		})

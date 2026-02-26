@@ -1,5 +1,5 @@
 import AuthApp from '../AuthApp.js'
-import { createRouter } from '@nan0web/http'
+import { Router } from '@nan0web/http-node'
 
 /**
  * API UI для аутентифікації
@@ -13,7 +13,7 @@ export default class AuthAPI {
 	constructor({ db, router, tokenManager, logger, tokenRotationRegistry }) {
 		this.db = db
 		this.app = new AuthApp({ db, tokenManager, logger, tokenRotationRegistry })
-		this.router = router || createRouter()
+		this.router = router || new Router()
 	}
 
 	/**
@@ -81,6 +81,7 @@ export default class AuthAPI {
 	 */
 	async processMessage(action, data) {
 		const results = []
+		// @ts-ignore: Action properties are dynamically validated
 		const messageStream = this.app.run({ action, body: data })
 
 		for await (const message of messageStream) {

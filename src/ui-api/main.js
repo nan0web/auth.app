@@ -17,10 +17,12 @@ import App from '../AuthApp.js'
  * ```
  */
 export default function createServer2() {
+	// @ts-ignore: Development test script
 	const app = new App()
 	const router = new ApiRouter(app).add(AuthMessage)
 
 	return createServer({
+		// @ts-ignore: Needs refactoring to match latest @nan0web/http-node API
 		routes: router.routes,
 	})
 }
@@ -28,6 +30,7 @@ export default function createServer2() {
 // Запуск сервера
 if (import.meta.url === `file://${process.argv[1]}`) {
 	const server = createServer2()
+	// @ts-ignore
 	server.listen(3000, () => {
 		console.log('API server running at http://localhost:3000')
 		console.log('Try POST /api/auth/login with { username, password } body')

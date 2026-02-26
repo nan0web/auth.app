@@ -25,10 +25,8 @@
 		"src/**/*.test.js",
 		"src/**/*.test.jsx",
 		"src/README.md.js",
-		"src/ui-api/",
 		"src/ui-react/",
 		"src/ui-cli/main.js",
-		"src/register.js",
-		"src/api/"
+		"src/register.js"
 	]
 }
